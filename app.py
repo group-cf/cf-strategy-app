@@ -8,6 +8,8 @@ Run locally:  streamlit run app.py
 from __future__ import annotations
 
 import datetime as dt
+import time
+from pathlib import Path
 
 import altair as alt
 import pandas as pd
@@ -83,14 +85,23 @@ DEFAULT_SHARE = round(sum(D.W_STRAT[t] for t in D.DEFENSIVE) * 100)   # 40 (%)
 # ---------------------------------------------------------------- data
 @st.cache_data(ttl=dt.timedelta(hours=12), show_spinner="Downloading prices and the T-bill rate…")
 def load():
-    return get_data(D.TICKERS, D.START, D.END, D.INTERVAL, D.RF_SERIES, D.RF_URL)
+    """Download the data; if Yahoo Finance or FRED keeps refusing, use the copy saved in data/."""
+    for attempt in range(3):
+        try:
+            return *get_data(D.TICKERS, D.START, D.END, D.INTERVAL, D.RF_SERIES, D.RF_URL), None
+        except Exception as e:  # outages or rate limits
+            print(f"Data download failed (attempt {attempt + 1} of 3): {e}")
+            if attempt < 2:
+                time.sleep(4)
+    folder = Path(__file__).parent / "data"
+    saved_prices = pd.read_csv(folder / "prices.csv", index_col=0, parse_dates=True)
+    saved_rf = pd.read_csv(folder / "rf.csv", index_col=0, parse_dates=True)["rf"]
+    return saved_prices, saved_prices.pct_change().iloc[1:], saved_rf, D.SAVED_DATA_DATE
 
 
-try:
-    prices, rets, rf = load()
-except Exception as e:  # Yahoo Finance / FRED outages or rate limits
-    st.error(f"Could not download the data ({e}). Please reload the page in a minute.")
-    st.stop()
+prices, rets, rf, saved_on = load()
+if saved_on:
+    st.caption(f"Yahoo Finance or FRED is not responding, so the app is using data saved on {saved_on}.")
 
 start_month = prices.index[0]          # portfolio bought at the end of this month
 

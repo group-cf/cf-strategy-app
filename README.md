@@ -3,7 +3,7 @@
 Interactive companion to Group CF's investment strategy prospectus.
 Change how often the portfolio is rebalanced, how much goes into bonds and gold, the trading costs and the amount invested, and compare the strategy (VOO, MSFT, BRK-B, IEF, GLD) with a 60/40 portfolio (SPY, IEF).
 
-- **Live app:** <https://cf-strategy-explorer.streamlit.app>
+- **Live app:** <https://group-cf-strategy.streamlit.app/?embed=true>
 
 With its default settings the app reproduces the results table in the prospectus and notebook.
 
@@ -14,6 +14,7 @@ With its default settings the app reproduces the results table in the prospectus
 | `app.py` | Streamlit interface only, with no finance logic |
 | `strategy.py` | `get_data` (notebook 4.1 + 4.3), `backtest` (5.1) and `perf_stats` (6, Table 1), the notebook's code wrapped in functions |
 | `defaults.py` | Copy of the notebook's parameters cell: tickers, weights, dates, costs |
+| `data/` | Copy of the prices and T-bill rate saved on 3 Dec 2026, used only if the download fails |
 | `requirements.txt` | Pinned package versions |
 | `.github/workflows/keep-awake.yml` | Scheduled job that keeps the deployed app awake |
 

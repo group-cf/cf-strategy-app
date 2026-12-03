@@ -9,7 +9,7 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
-URL = "https://cf-strategy-explorer.streamlit.app"
+URL = "https://group-cf-strategy.streamlit.app"
 WAKE_BUTTON = "Yes, get this app back up"
 APP_TITLE = "Retirement Starts Today"
 

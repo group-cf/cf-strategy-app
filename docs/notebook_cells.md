@@ -10,7 +10,7 @@
    set in the parameters cell (section 2).
 3. The package versions used are printed in section 1. The app pins the same `yfinance` version.
 
-**Interactive app:** <https://cf-strategy-explorer.streamlit.app>
+**Interactive app:** <https://group-cf-strategy.streamlit.app/?embed=true>
 **Source code:** <https://github.com/group-cf/cf-strategy-app>
 
 The app uses this notebook's `backtest()` and parameters. Section 9 checks that, with our

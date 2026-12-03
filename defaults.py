@@ -59,5 +59,6 @@ ASSET_NAMES = {'VOO': 'Vanguard S&P 500 ETF', 'MSFT': 'Microsoft', 'BRK-B': 'Ber
                'IEF': 'iShares 7–10 Year US Treasury Bond ETF', 'GLD': 'SPDR Gold Shares',
                'SPY': 'SPDR S&P 500 ETF'}
 
-APP_URL = "https://cf-strategy-explorer.streamlit.app"
+APP_URL = "https://group-cf-strategy.streamlit.app/?embed=true"   # embed view: without Streamlit's toolbar
+SAVED_DATA_DATE = "3 December 2026"   # data/: used only if the download fails
 REPO_URL = "https://github.com/group-cf/cf-strategy-app"
